@@ -1,4 +1,4 @@
-#include <iostream>
+#include <bits/stdc++.h>
 using namespace std;
 
 int len(int num){
@@ -15,6 +15,10 @@ int len(int num){
 int main(){
     int num = 1000;
     cout << "length of num = " << len(num);
+
+    for(int i = len(num), i > 0;i--){
+        cout << num % pow(10,i) << " ";
+    }
 
 
     
