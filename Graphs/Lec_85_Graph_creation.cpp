@@ -47,7 +47,7 @@ int main(){
         cin >> u >> v;
 
         //creating undirected graph
-        g.addEdge(u,v,0)
+        g.addEdge(u,v,0);
     }
 
     g.printAdjList();
