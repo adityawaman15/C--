@@ -1,0 +1,105 @@
+#include <iostream>
+#include <queue>
+#include <vector>
+#include <stack>
+#include <unordered_map>
+using namespace std;
+
+void Topological_sort_with_DFS(unordered_map<int,vector<int>> &AdjList,unordered_map<int,bool> &visited,vector<int> &ans,int node,stack<int> &st){
+    visited[node] = true;
+    for(auto i:AdjList[node]){
+        if(!visited[i]){
+            Topological_sort_with_DFS(AdjList,visited,ans,i,st);
+        }
+    }
+
+    st.push(node);
+
+
+
+}
+
+
+void Topological_sort_with_Kahn(
+    unordered_map<int, vector<int>> &AdjList,
+    vector<int> &ans,
+    int vertices
+) {
+
+    vector<int> indegree(vertices, 0);
+    queue<int> q;
+
+    // Step 1: Calculate indegree
+    for(int i = 0; i < vertices; i++) {
+        for(auto a : AdjList[i]) {
+            indegree[a]++;
+        }
+    }
+
+    // Step 2: Push vertices with indegree 0
+    for(int i = 0; i < vertices; i++) {
+        if(indegree[i] == 0) {
+            q.push(i);
+        }
+    }
+
+    // Step 3: BFS
+    while(!q.empty()) {
+
+        int front = q.front();
+        q.pop();
+
+        ans.push_back(front);
+
+        for(auto i : AdjList[front]) {
+
+            indegree[i]--;
+
+            if(indegree[i] == 0) {
+                q.push(i);
+            }
+        }
+    }
+
+    // Step 4: Cycle detection
+    if(ans.size() != vertices) {
+        cout << "Cycle detected!";
+        ans.clear();
+    }
+}
+
+int main(){
+    unordered_map<int,vector<int>> AdjList;
+    unordered_map<int,bool> visited;
+    vector<int> ans;
+    stack<int> st;
+    int vertices;
+
+    cout << "Enter number of vertices | ";
+    cin >> vertices;
+
+    int edges;
+    cout << "\nEnter number of edges | ";
+    cin >> edges;
+
+
+    
+    for(int i = 0; i < edges; i++){
+        cout << "\nEnter edge (u,v) | ";
+        int u,v;
+        cin >> u >> v;
+ 
+        AdjList[u].push_back(v);
+    }
+
+    int s;
+    cout << "Enter starting node | ";
+    cin >> s;
+    cout << "\n";
+
+    Topological_sort_with_Kahn(AdjList,ans,vertices);
+
+    for(auto i: ans){
+        cout << i << " ";
+    }
+}
